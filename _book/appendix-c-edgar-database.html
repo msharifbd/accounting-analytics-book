@@ -692,15 +692,15 @@ window.Quarto = {
 <h2 data-number="C.3" class="anchored" data-anchor-id="edgartools---python-package-for-parsing-edgar-database"><span class="header-section-number">C.3</span> edgartools - Python Package for Parsing EDGAR Database</h2>
 <p><code>edgartools</code> is a Python library for accessing SEC EDGAR filings as structured data. SEC EDGAR has every filing back to 1994, free — and almost none of it is ready to use. <code>edgartools</code> turns any filing into a tidy data object. To learn more about the <code>edgartools</code>, you can go through <a href="https://edgartools.readthedocs.io/en/latest/">documentation</a>.</p>
 <p>After installing the <code>edgartools</code>, you need to identify yourself to the SEC because EDGAR requires an email with every request.</p>
-<div id="59076869" class="cell" data-execution_count="1">
+<div id="02d680c9" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>set_identity(<span class="st">"Sharif Islam mdshariful.islam@siu.edu"</span>)  <span class="co"># required by SEC</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="dd806029" class="cell" data-execution_count="2">
+<div id="ff5c4101" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar <span class="im">import</span> Company, set_identity</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar.xbrl <span class="im">import</span> XBRLS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="e569ae3c" class="cell" data-execution_count="3">
+<div id="be44a5a3" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Getting data for one company</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>company <span class="op">=</span> Company(<span class="st">"AAPL"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -709,40 +709,40 @@ window.Quarto = {
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Stitch multiple filings' financials into one multi-period view</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>xbrls <span class="op">=</span> XBRLS.from_filings(filings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="48f4a353" class="cell" data-execution_count="4">
+<div id="ce564e6a" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Income Statement</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>income_statement <span class="op">=</span> xbrls.statements.income_statement()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert to a DataFrame for easier analysis/plotting</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>income_df <span class="op">=</span> income_statement.to_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="a703b64a" class="cell" data-execution_count="5">
+<div id="b4a5591c" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Balance Sheet</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>balance_sheet <span class="op">=</span> xbrls.statements.balance_sheet()</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>balance_df <span class="op">=</span> balance_sheet.to_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="9ab51d24" class="cell" data-execution_count="6">
+<div id="04a84def" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cash Flow Statement </span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cash_flow_statement <span class="op">=</span> xbrls.statements.cash_flow_statement()</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>cash_flow_statement_df <span class="op">=</span> cash_flow_statement.to_dataframe()</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>cash_flow_statement2 <span class="op">=</span> xbrls.statements.cashflow_statement()</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>cash_flow_statement_df2 <span class="op">=</span> cash_flow_statement2.to_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="4d5b0eee" class="cell" data-execution_count="7">
+<div id="2e8ab2a8" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Statement of Equity </span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>statement_of_equity <span class="op">=</span> xbrls.statements.statement_of_equity()</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>statement_of_equity_df <span class="op">=</span> statement_of_equity.to_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="df76626e" class="cell" data-execution_count="8">
+<div id="1db69a3b" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comprehensive Income Statement</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>comp_income_statement <span class="op">=</span> xbrls.statements.comprehensive_income()</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>comp_income_statement_df <span class="op">=</span> comp_income_statement.to_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="1be775d9" class="cell" data-execution_count="9">
+<div id="434d68ba" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>income_statement_detailed <span class="op">=</span> xbrls.statements.income_statement(view<span class="op">=</span><span class="st">"detailed"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>income_df_detailed <span class="op">=</span> income_statement_detailed.to_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Alternatively, you can get some specific values from the financial statements instead of the whole financial statements to calculate different ratios using <code>edgartools</code>.</p>
-<div id="00e689bd" class="cell" data-execution_count="10">
+<div id="b73881bf" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>financials <span class="op">=</span> company.get_financials()</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>revenue <span class="op">=</span> financials.get_revenue()</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>net_income <span class="op">=</span> financials.get_net_income()</span>
@@ -760,7 +760,7 @@ window.Quarto = {
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>net_margin <span class="op">=</span> net_income <span class="op">/</span> revenue</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>If you want to extract financial statement information from more than one company, you can run the following code.</p>
-<div id="206b8478" class="cell" data-execution_count="11">
+<div id="9ef5772e" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar <span class="im">import</span> Company, set_identity</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar.xbrl <span class="im">import</span> XBRLS</span>
@@ -799,7 +799,7 @@ window.Quarto = {
 <span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>income_statement_df <span class="op">=</span> build_combined_df(<span class="st">"income_statement"</span>)</span>
 <span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>balance_sheet_df <span class="op">=</span> build_combined_df(<span class="st">"balance_sheet"</span>)</span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>cashflow_statement_df <span class="op">=</span> build_combined_df(<span class="st">"cashflow_statement"</span>)</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>cashflow_statement_df <span class="op">=</span> build_combined_df(<span class="st">"cash_flow_statement"</span>)</span>
 <span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>equity_statement_df <span class="op">=</span> build_combined_df(<span class="st">"statement_of_equity"</span>)  <span class="co"># method name unverified — see note below</span></span>
 <span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick check</span></span>
@@ -820,7 +820,7 @@ WMT: 16 filings retrieved</code></pre>
 <section id="extracting-items-text-from-10-k" class="level3" data-number="C.4.1">
 <h3 data-number="C.4.1" class="anchored" data-anchor-id="extracting-items-text-from-10-k"><span class="header-section-number">C.4.1</span> Extracting Item’s Text from 10-K</h3>
 <p>Form 10-K is an annual report required by the U.S. Securities and Exchange Commission (SEC) that provides a comprehensive summary of a public company’s performance, organized into four main parts containing up to 16 specific items. Part I covers the core business operations (Item 1), risk factors (Item 1A), and physical properties (Item 2). Part II houses Management’s Discussion and Analysis (Item 7) and the audited financial statements (Item 8). Parts III and IV detail executive leadership, ownership, corporate governance (Items 10–14), and required exhibits (Item 15).</p>
-<div id="e9d59547" class="cell" data-execution_count="12">
+<div id="7c641b48" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>set_identity(<span class="st">"Sharif Islam mdshariful.islam@siu.edu"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>filings <span class="op">=</span> get_filings(form<span class="op">=</span><span class="st">'10-K'</span>, amendments<span class="op">=</span><span class="va">False</span>, filing_date<span class="op">=</span><span class="st">"2026-01-05:2026-01-12"</span>)</span>
@@ -863,7 +863,7 @@ WMT: 16 filings retrieved</code></pre>
 <span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>items_df <span class="op">=</span> pd.DataFrame(items_texts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>If you want to extract some specific companies’ unstructured data, you can do so as well.</p>
-<div id="479e42ab" class="cell" data-execution_count="13">
+<div id="784ed0db" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tickers <span class="op">=</span> [<span class="st">"AAPL"</span>, <span class="st">"MSFT"</span>, <span class="st">"WMT"</span>]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>date_range <span class="op">=</span> <span class="st">"2018-01-01:2022-12-31"</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -911,7 +911,7 @@ WMT: 16 filings retrieved</code></pre>
 <section id="extracting-accounting-policies-from-10-k" class="level3" data-number="C.4.2">
 <h3 data-number="C.4.2" class="anchored" data-anchor-id="extracting-accounting-policies-from-10-k"><span class="header-section-number">C.4.2</span> Extracting Accounting Policies from 10-K</h3>
 <p>Accounting policies are the specific principles, bases, conventions, rules, and procedures chosen by management to prepare and present financial statements under frameworks like Generally Accepted Accounting Principles (GAAP) or International Financial Reporting Standards (IFRS). Typically detailed in the first footnote of a report—known as the summary of significant accounting policies—these choices cover critical areas such as revenue recognition, inventory valuation methods (such as FIFO or average cost), depreciation techniques, and consolidation principles. Because accounting standards allow for operational flexibility, disclosing these policies is essential for giving investors, auditors, and regulators a transparent, comparable view of the company’s financial health and performance. If you want to extract some accounting policies of some specific companies, you can do so using <code>edgartools</code> python package.</p>
-<div id="3ffbdce3" class="cell" data-execution_count="14">
+<div id="c59f6787" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar <span class="im">import</span> Company</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -959,7 +959,7 @@ WMT: 16 filings retrieved</code></pre>
 <span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>accounting_policy_df <span class="op">=</span> pd.DataFrame(records)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="06a0744f" class="cell" data-execution_count="15">
+<div id="89fcb11f" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How to convert the accounting policies into a dataframe</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ast</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1003,7 +1003,7 @@ WMT: 16 filings retrieved</code></pre>
 <span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>policies_df <span class="op">=</span> pd.concat(frames, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>policies_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="32">
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div>
 
 
@@ -1166,7 +1166,7 @@ WMT: 16 filings retrieved</code></pre>
 <section id="extracting-notes-to-financial-statements" class="level3" data-number="C.4.3">
 <h3 data-number="C.4.3" class="anchored" data-anchor-id="extracting-notes-to-financial-statements"><span class="header-section-number">C.4.3</span> Extracting Notes to Financial Statements</h3>
 <p>Notes to financial statements are detailed explanatory disclosures that accompany primary financial reports like the balance sheet, income statement, and cash flow statement. They break down the underlying accounting policies, valuation methods, management estimates, and assumptions used to calculate the reported figures. Furthermore, these notes reveal crucial qualitative and off-balance-sheet information—such as debt repayment terms, tax disclosures, contingencies, commitments, and related-party transactions—that investors and lenders need to accurately assess a company’s true financial risk and health.</p>
-<div id="a1690feb" class="cell" data-execution_count="16">
+<div id="b0bfd75b" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> edgar <span class="im">import</span> Company, set_identity</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1259,12 +1259,12 @@ WMT: 16 filings retrieved</code></pre>
 <li><span class="math inline">\(\varepsilon_i\)</span> = Error term</li>
 </ul>
 <p>The return model evaluates whether new accounting information is reflected in stock returns.</p>
-<div id="6498ca19" class="cell" data-execution_count="17">
+<div id="6f2f012a" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tidyfinance <span class="im">as</span> tf</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>tf.set_backend(<span class="st">"polars"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="3602dbc5" class="cell" data-execution_count="18">
+<div id="271bbd22" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> tf.download_data(</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    domain<span class="op">=</span><span class="st">"Stock Prices"</span>,</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    symbols<span class="op">=</span> [<span class="st">"AAPL"</span>, <span class="st">"GOOGL"</span>, <span class="st">"WMT"</span>],</span>
@@ -1272,7 +1272,7 @@ WMT: 16 filings retrieved</code></pre>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    end_date<span class="op">=</span><span class="st">"2025-12-31"</span></span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>prices.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="34">
+<div class="cell-output cell-output-display" data-execution_count="16">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -1313,7 +1313,7 @@ WMT: 16 filings retrieved</code></pre>
 <td>0.907924</td>
 <td>1.004464</td>
 <td>0.999442</td>
-<td>0.837002</td>
+<td>0.836367</td>
 </tr>
 <tr class="even">
 <td>"AAPL"</td>
@@ -1323,7 +1323,7 @@ WMT: 16 filings retrieved</code></pre>
 <td>0.90346</td>
 <td>0.987723</td>
 <td>0.915179</td>
-<td>0.766435</td>
+<td>0.765853</td>
 </tr>
 <tr class="odd">
 <td>"AAPL"</td>
@@ -1333,7 +1333,7 @@ WMT: 16 filings retrieved</code></pre>
 <td>0.919643</td>
 <td>0.987165</td>
 <td>0.928571</td>
-<td>0.77765</td>
+<td>0.77706</td>
 </tr>
 <tr class="even">
 <td>"AAPL"</td>
@@ -1343,7 +1343,7 @@ WMT: 16 filings retrieved</code></pre>
 <td>0.848214</td>
 <td>0.955357</td>
 <td>0.848214</td>
-<td>0.710353</td>
+<td>0.709814</td>
 </tr>
 <tr class="odd">
 <td>"AAPL"</td>
@@ -1353,7 +1353,7 @@ WMT: 16 filings retrieved</code></pre>
 <td>0.852679</td>
 <td>0.901786</td>
 <td>0.888393</td>
-<td>0.744002</td>
+<td>0.743437</td>
 </tr>
 </tbody>
 </table>
@@ -1368,7 +1368,7 @@ WMT: 16 filings retrieved</code></pre>
 <ul>
 <li><span class="math inline">\(\text{P}_t\)</span> = Adjusted Price at the End of Day <span class="math inline">\(t\)</span></li>
 </ul>
-<div id="460f2fb8" class="cell" data-execution_count="19">
+<div id="ed35ff1f" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>returns <span class="op">=</span> (</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>     prices</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>     .sort([<span class="st">"symbol"</span>, <span class="st">'date'</span>])</span>
@@ -1376,7 +1376,7 @@ WMT: 16 filings retrieved</code></pre>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>     .select(<span class="st">"symbol"</span>, <span class="st">"date"</span>, <span class="st">"adjusted_close"</span>, <span class="st">"ret"</span>)</span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>returns </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="35">
+<div class="cell-output cell-output-display" data-execution_count="17">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -1404,31 +1404,31 @@ WMT: 16 filings retrieved</code></pre>
 <tr class="odd">
 <td>"AAPL"</td>
 <td>2000-01-03</td>
-<td>0.837002</td>
+<td>0.836367</td>
 <td>null</td>
 </tr>
 <tr class="even">
 <td>"AAPL"</td>
 <td>2000-01-04</td>
-<td>0.766435</td>
+<td>0.765853</td>
 <td>-0.08431</td>
 </tr>
 <tr class="odd">
 <td>"AAPL"</td>
 <td>2000-01-05</td>
-<td>0.77765</td>
+<td>0.77706</td>
 <td>0.014633</td>
 </tr>
 <tr class="even">
 <td>"AAPL"</td>
 <td>2000-01-06</td>
-<td>0.710353</td>
+<td>0.709814</td>
 <td>-0.086538</td>
 </tr>
 <tr class="odd">
 <td>"AAPL"</td>
 <td>2000-01-07</td>
-<td>0.744002</td>
+<td>0.743437</td>
 <td>0.047369</td>
 </tr>
 <tr class="even">
@@ -1446,7 +1446,7 @@ WMT: 16 filings retrieved</code></pre>
 <tr class="even">
 <td>"WMT"</td>
 <td>2025-12-24</td>
-<td>110.903755</td>
+<td>110.903748</td>
 <td>0.006402</td>
 </tr>
 <tr class="odd">
@@ -1458,13 +1458,13 @@ WMT: 16 filings retrieved</code></pre>
 <tr class="even">
 <td>"WMT"</td>
 <td>2025-12-29</td>
-<td>111.817924</td>
+<td>111.817932</td>
 <td>0.00707</td>
 </tr>
 <tr class="odd">
 <td>"WMT"</td>
 <td>2025-12-30</td>
-<td>111.211792</td>
+<td>111.211784</td>
 <td>-0.005421</td>
 </tr>
 </tbody>
@@ -1473,7 +1473,7 @@ WMT: 16 filings retrieved</code></pre>
 </div>
 </div>
 <p>We can also visualize the prices or returns of companies to identify patterns, if any.</p>
-<div id="1f8b3e9d" class="cell" data-execution_count="20">
+<div id="ee44483f" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>theme_set(theme_minimal())</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>price_viz <span class="op">=</span> (</span>

@@ -160,7 +160,7 @@ def build_combined_df(statement_method_name):
 
 income_statement_df = build_combined_df("income_statement")
 balance_sheet_df = build_combined_df("balance_sheet")
-cashflow_statement_df = build_combined_df("cashflow_statement")
+cashflow_statement_df = build_combined_df("cash_flow_statement")
 equity_statement_df = build_combined_df("statement_of_equity")  # method name unverified — see note below
 
 # Quick check
